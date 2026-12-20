@@ -1,39 +1,38 @@
-import {
-  Shield,
-  CloudLightning,
-  MemoryStick,
-  Cpu,
-  HardDriveDownload,
-  Target,
-  BookText,
-} from "lucide-react"
+import { Braces, Layers3, MemoryStick } from "lucide-react"
 
-const skills = [
-  { icon: Shield, title: "Extremely Secure" },
-  { icon: CloudLightning, title: "Super-Fast" },
-  { icon: MemoryStick, title: "Low Memory Usage" },
-  { icon: Cpu, title: "Low Power Usage" },
-  { icon: HardDriveDownload, title: "Easy to setup" },
-  { icon: BookText, title: "Easy documentations" },
+const features = [
+  {
+    icon: MemoryStick,
+    title: "In-memory storage",
+    text: "JoxDB keeps data in RAM. Its design focuses on fast access and a small memory footprint.",
+  },
+  {
+    icon: Braces,
+    title: "Jox Query Language",
+    text: "JQL is the language built into JoxDB. It has its own engine, data types and built-in functions.",
+  },
+  {
+    icon: Layers3,
+    title: "Modular C core",
+    text: "The database runs on a single thread. Separate modules handle the query engine and command-line interface.",
+  },
 ]
 
-const FeatureSection = () => (
-  <section id="features" className="section-padding">
-    <div className="container mx-auto">
-      <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-        <span className="secondary-color-text">Primary</span>
-        <span className="glow-text"> Features</span>
+export default function FeatureSection() {
+  return (
+    <section className="wrap features" id="features">
+      <h2 className="section-title">
+        Inside <span>JoxDB</span>
       </h2>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skills.map(({ icon: Icon, title }) => (
-          <div key={title} className="glass-card-hover p-6 text-center">
-            <Icon className="mx-auto mb-4 text-primary" size={40} />
-            <h3 className="text-lg font-semibold">{title}</h3>
-          </div>
+      <div className="feature-grid">
+        {features.map(({ icon: Icon, title, text }) => (
+          <article key={title}>
+            <Icon size={34} strokeWidth={1.65} aria-hidden />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
         ))}
       </div>
-    </div>
-  </section>
-)
-
-export default FeatureSection
+    </section>
+  )
+}
